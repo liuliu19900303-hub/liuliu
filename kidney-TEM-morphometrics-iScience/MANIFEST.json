@@ -4,17 +4,12 @@
   "analysis_window": "2014-05-01 through 2026-04-30",
   "privacy": "No patient-level records, direct identifiers, pseudonymous keys, institution names in data files, or raw report text. Referral sources are anonymised as Source A-D.",
   "note": "Category label 其他 in the upstream aggregate outputs was normalised to Other for this public release; no numeric value was altered.",
-  "file_count": 56,
+  "file_count": 55,
   "files": [
     {
       "path": ".gitignore",
       "bytes": 88,
       "sha256": "c53271ae3443a635bda24efb66b376c3bd998c0b087e1a0fe3fbee1269657f6f"
-    },
-    {
-      "path": ".zenodo.json",
-      "bytes": 2010,
-      "sha256": "385007ed33569d6b5e0fff42f36fab19d76825b12d462913305106cc0698ce6e"
     },
     {
       "path": "aggregate_results/figure_reference_manifest.json",
