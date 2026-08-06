@@ -53,10 +53,18 @@ def main() -> int:
                 line = text[: m.start()].count("\n") + 1
                 # 处理机构（湘雅医院）在论文中本就公开披露：作者单位与伦理批件均须具名。
                 # 需要匿名的是「转诊来源」，它在全部产物中已固定为 Source A-D。
-                # 因此机构名只在数据/代码文件中构成泄漏；README 的伦理声明属必需披露。
-                if label == "机构名" and p.suffix.lower() == ".md":
+                # 因此机构名只有出现在数据文件里才构成泄漏；下面两类属必需披露：
+                #   1) README 等说明文档中的伦理批件与单位声明
+                #   2) 引用元数据（.zenodo.json / CITATION.cff）中的作者 affiliation 字段
+                if label == "机构名":
                     ctx = text[max(0, m.start() - 260): m.end() + 120]
-                    if re.search(r"(?i)ethic|approval|affiliat|committee|consent", ctx):
+                    if p.suffix.lower() == ".md" and re.search(
+                        r"(?i)ethic|approval|affiliat|committee|consent", ctx
+                    ):
+                        continue
+                    if p.name in (".zenodo.json", "CITATION.cff") and re.search(
+                        r"(?i)affiliation", ctx
+                    ):
                         continue
                 findings.append(f"{rel}:{line} [{label}] {m.group(0)[:60]!r}")
 
